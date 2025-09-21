@@ -1,0 +1,534 @@
+\documentclass{article}
+
+\usepackage{graphicx}
+\usepackage{gensymb}
+\usepackage{amsmath}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{amssymb}
+\usepackage{url}
+\usepackage{tikz}
+\usepackage{hyperref}
+%\let\svtikzpicture\tikzpicture
+%\def\tikzpicture{\noindent\svtikzpicture}
+\usepackage[top=2cm, bottom=2cm, left=3cm, right=3cm]{geometry}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    }
+
+\let\oldsection\section
+\renewcommand\section{\clearpage\oldsection}
+
+\hypersetup{colorlinks=false,
+			linktoc=all
+			}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries}{}{0pt}{\Huge}
+\graphicspath{ {./imgs/} }
+
+\begin{document}
+\title{Badminton \\
+		\large Shuttlecock launcher}
+\author{Antoine Agu}
+
+\maketitle
+
+
+\section{Material}
+
+
+Hardware:
+\begin{itemize}
+  \item 1 Brushless motor (A2212/13T 1000kV )
+  \item 1 ESC (30A)
+  \item 1 DC Motor (12V 10 RPM)
+  \item 1 PWM DC Motor controller
+  \item 1 Arduino
+\end{itemize}
+
+\noindent
+Construction material:
+\begin{itemize}
+  \item Wooden plates
+  \item Wooden rodes
+  \item 1 large ball bearing, to support the rotating frame (image below)
+  \item 2 small ball bearings, for the wheel+gear (see image below)
+  \item PETG filament
+  \item M8 threaded rod
+  \item an emergency button
+  \item some screws
+\end{itemize}
+
+\begin{figure}[hbt!]
+  \centering
+  \includegraphics[width=0.4\textwidth]{bearing1.jpg}
+  \includegraphics[width=0.4\textwidth]{bearing2.jpg}
+
+  \caption{One bearing for the rotating frame, and two smaller ones for one of the wheel (the other wheel is driven by the brushless motor itself)}
+  \label{fig:bearings}
+\end{figure}
+
+
+In the next pages, we will use the following notations:
+
+\begin{center}
+\begin{tabular}{ |c|c| } 
+ \hline
+ D & Distance \\
+ \hline
+ B & Breidth \\
+ \hline
+ H & Height \\ 
+ \hline
+ L & Lenght \\ 
+ \hline
+ R & Radius \\ 
+ \hline
+ $\varnothing$ & Diameter \\ 
+ \hline
+$\theta$ & Angle \\
+ \hline
+ M & Margin \\ 
+ \hline
+ C & Clearance \\ 
+ \hline
+\end{tabular}
+\end{center}
+
+
+\section{Design}
+
+We will first need to define a set of sizes and dimensions, that we will need to define all the others values.
+For instance, the diameter of the shuttle cork, its height, the size of the brushless motor etc. You will fine all the values taken for the machine I built in the figure \ref{fig:table}. Once those basics measurements defined, we will use the sets of equations in figure \ref{fig:equations} to set all the rest.
+
+Those are the values we first need to measure:
+
+\begin{itemize}
+  \item $\varnothing_{wheel}$
+  \item $\varnothing_{cork}$
+  \item $H_{motor\_coupling}$
+  \item $H_{nut}$
+  \item $H_{bearing}$
+  \item $\varnothing_{pipe}$
+  \item $T_{case}$
+  \item $B_{bearing\_screw}$
+  \item $H_{gear}$
+  \item $T_{plate}$
+  \item $H_{blade}$
+  \item $H_{shuttle\_block}$
+  \item $H_{nose}$
+  \item $L_{case\_foot}$
+  \item $D_{case\_holes}$
+
+\end{itemize}
+
+Then you have to define all the margins M. After that, you are ready to go through all the equations in figure \ref{fig:equations} to set the rest, and you are done!
+
+
+\begin{figure}[hbt!]
+\hspace{-3cm}
+\begin{tikzpicture} % Front view
+\draw (0,0) rectangle (15,1); % Base frame
+\draw (13,1) rectangle (14,7); % post 1
+\draw (10,1) rectangle (11,7); % post 2
+\draw (9.5,1) -- (9.5,6) -- (7,6) -- (7,5.5) -- (9,5.5) -- (9,1); % case 2
+\draw (1,1) -- (1,6) -- (3.5,6) -- (3.5,5.5) -- (1.5,5.5) -- (1.5,1); % case 1
+\draw [dashed] (10.5,3) -- (10.5,5); % post 1 middle
+\draw [dashed] (13.5,3) -- (13.5,5); % post 2 middle
+
+\draw (2,2.5) rectangle (5.25,3); % gear 1
+\draw (5.25,2.5) rectangle (8.5,3); % gear 2
+\draw [dashed] (3.625,2.5) -- (3.625,3.5); % wheel 1 middle
+\draw [dashed] (6.875,2.5) -- (6.875,3.5); % wheel 2 middle
+\draw [dashed] (7.5,2.5) -- (7.5,3.5); % wheel 2 screw
+\draw (2.5,3) rectangle (4.75,3.5); % wheel 1
+\draw (5.75,3) rectangle (8,3.5); % wheel 2
+\draw (3,1) rectangle (4.25,2)node[midway, fill=white]{motor}; % Brushless motor
+\draw (3.5,2) rectangle (3.75,2.5); % Brushless motor shaft
+
+\draw (10,7) rectangle (14,7.2); % medium plate
+\draw (10,7.2) rectangle (14,7.5); % Ball 1
+\draw (10.5,7.75) circle (0.25cm);
+\draw (13.5,7.75) circle (0.25cm);
+\draw (10,8) rectangle (14,8.3); % Ball bearing 2
+
+\draw (6.275,0) rectangle (7.475,-0.5); % Bearing holder 1
+\draw (6.275,1) rectangle (7.475,1.5); % Bearing holder 2
+\draw (6.475,1.5) rectangle (7.275,1.8); % Nut 1
+\draw (6.475,2.2) rectangle (7.275,2.5); % Nut 3
+\draw (6.675,1.8) rectangle (7.075,2.2); % M8
+\draw [dashed] (6.575,0) -- (6.575,1); % M8 hole
+\draw [dashed] (7.175,0) -- (7.175,1); % M8 hole
+
+
+\draw (14.5,8.3) -- (3,8.3) -- (3,9.3) -- (14.5,9.3); % Rotating frame
+\draw [dashed] (4.25,8.3) rectangle (6.25,9.3); % pipe hole
+\draw [dashed] (11.2,8.3) rectangle (12.8,9.3); % rotating plate center hole
+
+\draw [|-|](0,-1.3) -- (15,-1.3) node[midway, fill=white]{$L_{main\_frame}$};
+\draw [|-|](0,-0.5) -- (1,-0.5) node[midway, below]{$M_{main\_frame\_border}$};
+\draw [|-|](14,-0.5) -- (15,-0.5) node[midway, below]{$M_{main\_frame\_border}$};
+\draw [|-|](1,6.5) -- (1.5,6.5) node[midway,above]{$T_{case}$};
+\draw [|-|](1,7) -- (3.5,7) node[midway,above]{$L_{case}$};
+\draw [|-|](0,5.5) -- (0,6) node[midway,left]{$T_{case}$};
+\draw [|-|](0,2.5) -- (0,3) node[midway,left]{$H_{gear}$};
+\draw [|-|](0,3) -- (0,3.5) node[midway,left]{$H_{wheel}$};
+\draw [|-|](0.5,5.5) -- (0.5,3.5) node[midway,left]{$M_{case \rightarrow wheel}$};
+\draw [|-|](0,1) -- (0,2.5) node[midway,left]{$H_{main\_frame \rightarrow gear}$};
+\draw [|-|](13,0.7) -- (14,0.7) node[midway,below]{$B_{post}$};
+\draw [|-|](9.5,-0.5) -- (10,-0.5) node[midway,below]{$M_{post \rightarrow case}$};
+\draw [|-|](10.5,4) -- (13.5,4) node[midway, above]{$B_{bearing\_screw}$};
+\draw [|-|](2.5,4.7) -- (4.75,4.7) node[midway,above]{$\varnothing_{wheel}$};
+\draw [|-|](2,4) -- (5.25,4) node[midway,above]{$\varnothing_{gear}$};
+\draw [|-|](1.5,0.7) -- (2,0.7) node[midway,below]{$M_{case \rightarrow gear}$};
+\draw [|-|](4.75,4.4) -- (5.75,4.4) node[midway,above]{$\varnothing_{shuttle\_cork}$};
+\draw [|-|](15.2,1) -- (15.2,7) node[midway,right]{$H_{post}$};
+\draw [|-|](15.5,7) -- (15.5,7.2) node[midway,right]{$T_{plate}$};
+\draw [|-|](15,7.2) -- (15,8.3) node[midway,right]{$H_{bearing\_1}$};
+\draw [|-|](15,8.3) -- (15,9.3) node[midway,right]{$H_{rotating\_frame}$};
+\draw [|-|](15.2,0) -- (15.2,1) node[midway,right]{$H_{main\_frame}$};
+\draw [|-|](3,10.5) -- (12,10.5) node[midway,fill=white]{$R_{rotating\_frame}$};
+\draw [|-|](5.25,10) -- (12,10) node[midway,fill=white]{$D_{pipe}$};
+\draw [|-|](3,9.5) -- (4.25,9.5) node[midway,above]{$M_{rotating\_frame\_border}$};
+\draw [|-|](11.2,9.5) -- (12.8,9.5) node[midway,above]{$\varnothing_{rotating\_frame\_center\_hole}$};
+\draw [|-|](4.25,8) -- (6.25,8) node[midway,below]{$\varnothing_{pipe}$};
+\draw [|-|](7.5,4) -- (8,4) node[midway,above]{$M_{wheel\_screw}$};
+\draw [|-|](6.3,2.2) -- (6.3,1.8) node[midway,left]{\tiny $M_{nut \rightarrow nut}$};
+\draw [|-|](6.1,1) -- (6.1,1.5) node[midway,left]{\tiny $H_{bearing\_2}$};
+\draw [|-|](7.6,1.5) -- (7.6,1.8) node[midway,right]{\tiny $H_{nut}$};
+\draw [|-|](7.6,2.2) -- (7.6,2.5) node[midway,right]{\tiny $H_{nut}$};
+\draw [|-|](2.8,1) -- (2.8,2.5) node[midway,left]{\tiny $H_{motor\_coupling}$};
+\end{tikzpicture}
+\caption{Front view of the machine}
+\label{fig:front view}
+\end{figure}
+
+
+
+\begin{figure}[hbt!]
+\hspace{-3cm}
+\begin{tikzpicture} % shuttle view
+
+%shuttle 1
+\draw (5,0) arc[start angle=180, delta angle=180, radius=1];
+\draw (5,1) -- (3,6); % a= -5/2, b=27/2
+\draw (7,1) -- (9,6);
+\draw (5,0) -- (5,1);
+\draw (7,0) -- (7,1);
+
+%shuttle 2
+\draw (5,2) arc[start angle=180, delta angle=180, radius=1];
+\draw (5,3) -- (3,8);
+\draw (7,3) -- (9,8);
+\draw (5,2) -- (5,3);
+\draw (7,2) -- (7,3);
+
+
+\draw (5,0.5) rectangle (0,-2) node[midway]{wheel}; % Wheel 1
+\draw (7,0.5) rectangle (12,-2)node[midway]{wheel}; % Wheel 2
+\draw (6,-2) rectangle (-1,-4.5)node[midway]{gear}; % Gear 1
+\draw (6,-2) rectangle (13,-4.5)node[midway]{gear}; % Gear 2
+
+\draw (-1,-5) rectangle (13,-6)node[midway]{Main frame}; % Main frame
+
+%holder
+\draw [line width = 5pt] (4.3,1.5) -- (2.5,6) -- (2.5, 7.5); %shuttle holder
+\draw [line width = 5pt] (7.7,1.5) -- (9.5,6) -- (9.5,7); %shuttle holder
+
+
+\draw (2.4,7.5) -- (2.4,11); % Pipe left.
+\draw (9.6,7.5) -- (9.6,11); % Pipe right.
+\draw [dashed](2.4,14) -- (2.4,11); % Pipe left.
+\draw [dashed](9.6,14) -- (9.6,11); % Pipe right.
+
+\draw [line width = 5pt] (-1,-5) -- (-1,3) -- (2,3); %case
+\draw [line width = 5pt] (12,7.25) -- (13,7.25); %blade
+
+\draw (12,11) -- (0,11) -- (0, 13) -- (12,13); % rotating frame
+
+\draw [fill=black] (5.5,-1) rectangle  (6.5,-1.3); % nose
+
+\draw [|-|](7.3,-2) -- (7.3,-1.3) node[midway,right]{$M_{nose \rightarrow gear}$};
+\draw [|-|](4.7,-1) -- (4.7,-1.3) node[midway,left]{$H_{nose}$};
+\draw [|-|](8,1) -- (8,0.5) node[midway,right]{$M_{cork\_base \rightarrow wheel}$};
+\draw [|-|](4,1.5) -- (4,0.5) node[midway,left]{$M_{shuttle\_holder \rightarrow wheel}$};
+\draw [|-|](1.5,7.5) -- (1.5,6) node[midway,left]{$H_{shuttle\_holder\_1}$};
+\draw [|-|](2,1.5) -- (2,6) node[midway,left]{$H_{shuttle\_holder\_2}$};
+\draw [|-|](-0.5,2.8) -- (-0.5,0.5) node[midway,right]{$M_{case \rightarrow wheel}$};
+\draw [|-|](12.5,7) -- (12.5,-1) node[midway,left]{$H_{shuttle\_block}$};
+\draw [|-|](10.5,7) -- (10.5,7.5) node[midway,left]{$H_{cut}$};
+\draw [|-|](11.9,7.1) -- (11.9,7.4) node[midway,left]{$H_{blade}$};
+\draw [|-|](12,7.5) -- (12,11) node[midway,left]{$M_{pipe}$};
+\draw [|-|](-2.2,-5) -- (-2.2, 11) node[midway,left]{$H_{main\_frame \rightarrow rotating\_frame}$};
+\draw [|-|](-2.5,0.5) -- (-2.5, -2) node[midway,left]{$H_{wheel}$};
+\draw [|-|](-3,-1) -- (-3, 2.9) node[midway,left]{$L_{shuttle\_at\_case\_level}$};
+\draw [|-|](2.5,6) -- (9.5, 6) node[midway,above]{$\varnothing_{shuttle\_holder\_1}$};
+\draw [|-|](4.3,1.5) -- (7.7,1.5) node[midway,above]{$\varnothing_{shuttle\_holder\_2}$};
+\draw [|-|](11.5,-1) -- (11.5,1.5) node[above]{$L_{shuttle\_at\_holder\_base}$};
+
+\draw [dashed] (6,-1) -- (12.5,-1);
+\draw [dashed] (9.5,7) -- (12.5,7);
+\draw [dashed] (9.5,7.5) -- (12.5,7.5);
+
+\end{tikzpicture}
+\caption{Closed view on the shuttle}
+\label{fig:shuttle}
+\end{figure}
+
+
+
+
+\begin{figure}[hbt!]
+\begin{tikzpicture} % case front view
+
+\draw (0,0) -- (3,0) -- (3,5) -- (12,5) -- (12,0) -- (15,0) -- (15,1) -- (13,1) -- (13,6) -- (2,6) -- (2,1) -- (0,1) -- cycle;
+\draw [|-|](0,-0.5) -- (2, -0.5) node[midway,below]{$L_{case\_foot}$};
+\draw [|-|](2,6.5) -- (3, 6.5) node[midway,above]{$T_{case}$};
+\draw [|-|](3,3) -- (12, 3) node[midway,above]{$\varnothing_{gear} + 2M_{case \rightarrow gear}$};
+\draw [|-|](5,0) -- (5, 5) node[midway,right]{$H_{case}$};
+\draw [|-|](0,-1) -- (15,-1) node[midway,above]{$B_{case}$};
+
+\end{tikzpicture}
+\caption{Case front view}
+\label{fig:case front view}
+\end{figure}
+
+
+
+
+\begin{figure}[hbt!]
+\begin{tikzpicture} % case top view
+
+\draw (0,0) rectangle  (12,6);
+\draw (2,0) -- (2,6);
+\draw (10,0) -- (10,6);
+\draw [dashed] (0,0.5) -- (12,0.5);
+\draw (6,6.1) node [above]{opened side};
+\draw (6,-0.1) node [below]{closed side};
+
+
+\draw (1,1.5) circle (0.5cm);
+\draw (1,3) circle (0.5cm);
+\draw (11,1.5) circle (0.5cm);
+\draw (11,3) circle (0.5cm);
+
+\draw [|-|](12.5,0) -- (12.5, 6) node[midway,right]{$L_{case}$};
+\draw [|-|](-0.5,0) -- (-0.5, 1.5) node[midway,left]{$D_{case\_holes}$};
+\draw [|-|](-0.5,3) -- (-0.5, 1.5) node[midway,left]{$D_{case\_holes}$};
+\draw [|-|](13,0) -- (13, 0.5) node[midway,right]{$T_{case}$};
+
+
+\end{tikzpicture}
+\caption{Case top view}
+\label{fig:case top view}
+\end{figure}
+
+
+\begin{figure}[hbt!]
+\begin{tikzpicture} % Main frame top view
+
+\draw (0,0) rectangle (15,10); % Wheel 1
+\draw (14,1) circle (0.25cm); %post hole
+\draw (14,3) circle (0.25cm); %post hole
+\draw (12,1) circle (0.25cm); %post hole
+\draw (12,3) circle (0.25cm); %post hole
+
+\draw (10,0.5) circle (0.25cm); %case2 hole
+\draw (8,0.5) circle (0.25cm); %case2 hole
+\draw (10,3.5) circle (0.25cm); %case2 hole
+\draw (8,3.5) circle (0.25cm); %case2 hole
+
+\draw (5,0.5) circle (0.25cm); %case1 hole
+\draw (3,0.5) circle (0.25cm); %case1 hole
+\draw (5,3.5) circle (0.25cm); %case1 hole
+\draw (3,3.5) circle (0.25cm); %case1 hole
+
+\draw [dashed] (14,2) -- (1,2); % central line
+\draw [dashed] (2.5,0.5) -- (10.5,0.5); % case holes line 1
+\draw [dashed] (2.5,3.5) -- (10.5,3.5); % case holes line 2
+
+\draw (13,8.5) arc[start angle=90, delta angle=180, radius=6.5] [dashed];
+
+\draw [|-|](11.75,3.5) -- (12.25, 3.5) node[midway,above]{$\varnothing_{post\_hole}$};
+\draw [|-|](14,-1) -- (15, -1) node[midway, below]{$M_{main\_frame\_border} + \frac{B_{post}}{2}$};
+\draw [|-|](12,4) -- (14, 4) node[midway,above]{$B_{bearing\_screw}$};
+\draw [|-|](15.2, 2) -- (15.2,0) node[below]{$D_{border \rightarrow center}$};
+\draw [|-|](15.5, 1) -- (15.5,3) node[midway, right]{$B_{bearing\_screw}$};
+\draw [|-|](8,4) -- (10, 4) node[midway,above]{$D_{case\_holes}$};
+\draw [|-|](12,5) -- (10, 5) node[midway,above]{$D_{post \rightarrow case1}$};
+\draw [|-|](3,4) -- (5, 4) node[midway,above]{$D_{case\_holes}$};
+\draw [|-|](11, 3) -- (11,2) node[below]{$\frac{B_{bearing\_screw}}{2}$};
+\draw [|-|](6.5, 3.5) -- (6.5,2) node[below]{$D_{center \rightarrow case\_holes}$};
+\draw [|-|](5,6) -- (8, 6) node[midway,above]{$D_{case1 \rightarrow case2}$};
+\end{tikzpicture}
+\caption{Main frame top view}
+\label{fig:main frame top view}
+\end{figure}
+
+
+\begin{figure}[hbt!]
+\begin{align*}
+\varnothing_{gear} = & \varnothing_{wheel} + \varnothing_{shuttle\_cork}\\
+L_{main \_frame} = & 2M_{main\_frame\_border} + B_{bearing\_screw} + B_{post} + M_{post \rightarrow case} \\&+ 2T_{case} + 2M_{case \rightarrow gear} + 2\varnothing_{gear} \\
+H_{main\_frame \rightarrow gear} = & max(H_{motor\_coupling}, H_{bearing\_2} + 2H_{nut} + M_{nut \rightarrow nut})\\
+D_{pipe} = & \frac{B_{bearing\_screw}}{2} + \frac{B_{post}}{2} + M_{post \rightarrow case} + T_{case} \\&  + M_{case \rightarrow gear} + \varnothing_{gear} \\
+R_{rotating\_frame} = & D_{pipe} + \frac{\varnothing_{pipe}}{2} + M_{rotating\_frame\_border}\\
+L_{shuttle\_at\_case\_level} = &H_{cork} - M_{cork\_base \rightarrow wheel} + M_{case \rightarrow wheel}\\
+L_{case} = & T_{case} + M_{case\_gear} + \varnothing_{gear} - (\frac{\varnothing_{shuttle\_at\_case\_level}}{2}  + M_{case \rightarrow shutle})\\
+H_{wheel} = & H_{cork} - M_{cork\_base \rightarrow wheel} + H_{nose} + M_{nose \rightarrow gear}\\
+H_{case} = & H_{main\_frame \rightarrow gear} + H_{gear} + H_{wheel} + M_{case \rightarrow wheel}\\
+B_{case} = & \varnothing_{gear} + 2M_{case \rightarrow gear} + 2T_{case} + 2L_{case\_foot}\\
+H_{cut} = &H_{blade} + 2M_{cut}\\
+H_{main\_frame \rightarrow rotating\_frame} = &  H_{main\_frame \rightarrow gear} + H_{gear} + M_{nose \rightarrow gear} + H_{nose} + H_{shuttle\_block} + H_{cut} + M_{pipe}\\
+H_{post} = & H_{main\_frame \rightarrow rotating\_frame} - H_{bearing\_1} - T_{plate}\\
+D_{border \rightarrow center} = & max(\frac{B_{bearing\_screw}}{2} + \frac{B_{post}}{2} + M_{main\_frame\_border},\\
+&\frac{\varnothing_{gear}}{2} + M_{case \rightarrow gear} + T_{case} + L_{case\_foot})\\
+D_{post \rightarrow case1} = &\frac{B_{post}}{2} + M_{post \rightarrow case} + D_{case\_holes}\\
+D_{center \rightarrow case\_holes} = &\frac{B_{case}}{2} - \frac{L_{case\_foot}}{2}\\
+D_{case1 \rightarrow case2} = & 2L_{case} - 4D_{case\_holes} + 2M_{case \rightarrow shuttle} + \varnothing_{shuttle\_at\_case\_level}\\
+H_{shuttle\_holder\_1} = &H_{shuttle} + M_{cork\_base \rightarrow wheel} - M_{shuttle\_holder \rightarrow wheel}\\
+H_{shuttle\_holder\_2} = &H_{shuttle\_block} - H_{cork} + M_{cork\_base \rightarrow wheel} - M_{shuttle\_holder \rightarrow wheel} - H_{shuttle\_holder\_1}\\
+\varnothing_{shuttle\_holder\_1} = &\varnothing_{shuttle\_feather} + 2M_{shuttle \rightarrow holder}\\
+L_{shuttle\_at\_holder\_base} = &H_{cork} - M_{cork\_base \rightarrow wheel} + M_{shuttle\_holder \rightarrow wheel}\\
+\varnothing_{shuttle\_holder\_2} = &\varnothing_{shuttle\_at\_holder\_base} + 2M_{shuttle \rightarrow holder}\\
+\end{align*}
+\caption{set of equations}
+\label{fig:equations}
+\end{figure}
+
+
+\begin{figure}[hbt!]
+\begin{center}
+\begin{tabular}{ |p{0.3\linewidth}|p{0.3\linewidth}|p{0.4\linewidth}| } 
+\hline
+ Variable & Value & Comment \\
+ \hline
+ $\varnothing_{wheel}$ & $100mm$ & \\
+ \hline
+ $\varnothing_{cork}$ & $26mm$ &\\
+ \hline
+ $\varnothing_{gear}$ & $126mm$ & \\
+ \hline
+ $B_{post}$ & $35mm$ & \\
+ \hline
+ $H_{cork}$ & $25mm$ &\\ 
+ \hline
+ $H_{shuttle}$& $85mm$ &\\ 
+ \hline
+ $\varnothing_{shuttle\_feather}$ & $66mm$ &\\ 
+ \hline
+ $M_{main\_frame\_border}$ & $0mm$ &\\ 
+ \hline
+ $T_{case}$ & $3mm$ &\\ 
+ \hline
+ $M_{case \rightarrow gear}$ & $5mm$ &\\ 
+ \hline
+ $M_{post \rightarrow case}$ & $5mm$ &\\ 
+ \hline
+ $H_{bearing\_1}$ & $8.1mm$ &\\ 
+ \hline
+ $H_{bearing\_2}$ & $7mm$ &\\ 
+ \hline
+ $H_{nut}$ & $6.5mm$ &\\ 
+ \hline
+ $M_{nut \rightarrow nut}$ & $5mm$ &\\ 
+ \hline
+ $H_{gear}$ & $15mm$ &\\ 
+ \hline
+ $H_{wheel}$ & $35mm$ &\\ 
+ \hline
+ $M_{cork\_base \rightarrow wheel}$ & $ 0mm$ & \\ 
+ \hline
+ $H_{nose}$ & $ 5mm$ & \\ 
+ \hline
+ $M_{nose \rightarrow gear}$ & $ 5mm$ & \\ 
+ \hline
+ $B_{bearing\_screw}$ & $ 136mm$ & \\ 
+ \hline
+ $\varnothing_{pipe}$ & $75mm$ & \\
+ \hline 
+ $\varnothing_{rotating\_frame\_center\_hole}$ & $100mm$ & \\
+ \hline 
+ $H_{shuttle\_block}$ & $ 88mm$ & \\ 
+ \hline
+ $M_{wheel \rightarrow case}$ & $ 10mm$ & \\ 
+ \hline
+ $M_{pipe}$ & $ 40mm$ & In case the brushless motor need to be changed for another one which is higher, we have some room to lift the pipes so it fits.\\ 
+ \hline
+ $H_{cut}$ & $ 9mm$ & \\ 
+ \hline
+ $M_{cut}$ & $ 2mm$ & \\ 
+ \hline
+ $H_{blade}$ & $ 5mm$ & \\ 
+ \hline
+ $L_{case\_foot}$ & $ 15mm$ & \\ 
+ \hline
+ $D_{main\_frame\_border \rightarrow center}$ & $ 86mm$ & \\ 
+ \hline
+ $M_{case \rightarrow wheel}$ & $ 10mm$ & \\ 
+ \hline
+ $M_{case \rightarrow shuttle}$ & $ 10mm$ & \\ 
+ \hline
+ $L_{case}$ & $ 108.5mm$ & \\ 
+ \hline
+ $H_{case}$ & $ 99mm$ & \\ 
+ \hline
+ $M_{rotating\_frame\_border}$ & $ 15mm$ & \\ 
+ \hline
+ $L_{shuttle\_at\_case\_level}$ & $ 35mm$ & distance from the top of the cork to the case roof\\
+ \hline
+ $\varnothing_{shuttle\_at\_case\_level}$ & $ 31mm$ & \\ 
+ \hline 
+ $R_{rotating\_frame}$ & $ 277mm$ & \\ 
+ \hline 
+ $D_{pipe}$ & $ 224.5mm$ & \\ 
+ \hline 
+ $M_{shuttle\_holder \rightarrow wheel}$ & $ 5mm$ & \\ 
+ \hline 
+ $L_{shuttle\_at\_holder\_base}$ & $ 30mm$ & \\ 
+ \hline 
+ $\varnothing_{shuttle\_at\_holder\_base}$ & $ 28mm$ & \\ 
+ \hline 
+  $M_{shuttle \rightarrow holder}$ & $ 1.5mm$ & \\ 
+ \hline 
+ $H_{motor\_coupling}$ & $ 39mm$ & \\ 
+ \hline 
+ $T_{plate}$ & $ 5mm$ & \\ 
+ \hline 
+ $M_{cut}$ & $ 2mm$ & \\ 
+ \hline 
+ $D_{case\_holes}$ & $ 40mm$ & \\ 
+ \hline 
+  $L_{main\_frame}$ & $ 444mm$ & \\ 
+ \hline 
+ $H_{main\_frame \rightarrow gear}$ & $ 39mm$ & \\ 
+ \hline 
+ $B_{case}$ & $ 172mm$ & \\ 
+ \hline 
+ $H_{main\_frame \rightarrow rotating\_frame}$ & $ 201mm$ & \\ 
+ \hline 
+ $H_{post}$ & $ 187.9mm$ & \\ 
+ \hline 
+ $D_{border \rightarrow center}$ & $ 86mm$ & \\ 
+\hline 
+$D_{post \rightarrow case\_1}$ & $ 62.5mm$ & \\ 
+\hline 
+$D_{center \rightarrow case\_holes}$ & $ 78.5mm$ & \\ 
+\hline 
+$D_{case\_1 \rightarrow case\_2}$ & $ 108mm$ & \\ 
+\hline 
+ 
+ 
+\end{tabular}
+\end{center}
+\caption{Value tables}
+\label{fig:table}
+\end{figure}
+
+
+
+\end{document}
